@@ -4,7 +4,7 @@ edition = "2024"
 license = "MPL-2.0"
 name = "surreal-cairn"
 repository = "https://github.com/disconsented/surreal-cairn"
-version = "0.1.0"
+version = "0.2.0"
 
 [lib]
 name = "surreal_cairn"
@@ -26,12 +26,12 @@ chrono = { optional = true, version = "0.4" }
 clap = { features = ["derive"], optional = true, version = "4.6" }
 futures = "0.3"
 snafu = "0.9"
-surrealdb = { features = ["protocol-http", "protocol-ws"], version = "3.3" }
+surrealdb = { version = "4.1", default-features = false }
 tracing = "0.1"
 
 [dev-dependencies]
 serde_json = "1.0"
-surrealdb = { features = ["kv-mem", "kv-rocksdb"], version = "3.3" }
+surrealdb = { features = ["kv-mem", "kv-surrealkv"], version = "4.1", default-features = false }
 tempfile = "3.27.0"
 tokio = { features = ["full"], version = "1.48" }
 tracing-subscriber = { features = ["env-filter"], version = "0.3.19" }

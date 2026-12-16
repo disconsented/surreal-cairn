@@ -3,11 +3,11 @@ mod common;
 use tempfile::TempDir;
 
 async fn db() -> (surrealdb::Surreal<surrealdb::engine::any::Any>, TempDir) {
-    let dir = tempfile::tempdir().expect("tempdir for rocksdb");
-    let path = format!("rocksdb://{}", dir.path().display());
+    let dir = tempfile::tempdir().expect("tempdir for surrealkv");
+    let path = format!("surrealkv://{}", dir.path().display());
     let db = surrealdb::engine::any::connect(path)
         .await
-        .expect("connect rocksdb");
+        .expect("connect surrealkv");
     db.use_ns("test")
         .use_db("test")
         .await
